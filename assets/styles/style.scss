@@ -1,0 +1,1444 @@
+@mixin lessThan480 () {
+  @media (max-width: 480px) {
+    @content;
+  }
+}
+
+@mixin onTablet () {
+  @media (min-width: 960px) {
+    @content;
+  }
+}
+
+@mixin onDesktop () {
+  @media (min-width: 1440px) {
+    @content;
+  }
+}
+
+.page {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+
+  &--hidden {
+    overflow: hidden;
+  }
+
+  &__body {
+    margin: 0;
+    font-family: Montserrat;
+    color: #242424;
+
+    @include lessThan480 {
+      min-width: 479px;
+    }
+  }
+
+  &__burger-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    transform: translateX(100%);
+    transition: transform 0.5s;
+
+    &--open {
+      transform: translateX(0);
+    }
+  }
+
+  &__brands {
+    margin-bottom: 150px;
+
+    @include onTablet {
+      margin-bottom: 200px;
+    }
+
+    @include onDesktop {
+      margin-bottom: 240px;
+    }
+  }
+}
+
+.section {
+  margin-bottom: 90px;
+
+  @include onTablet {
+    margin-bottom: 100px;
+  }
+
+  @include onDesktop {
+    margin-bottom: 120px;
+  }
+}
+
+.max-width-container {
+  margin: 0 auto;
+  max-width: 500px;
+
+  @include onTablet {
+    max-width: 930px;
+  }
+  
+  @include onDesktop {
+    max-width: 1350px;
+  }
+}
+
+.container {
+  padding: 0 25px;
+
+  @include onTablet {
+    padding: 0 60px;
+  }
+
+  @include onDesktop {
+    padding: 0 100px;
+  }
+}
+
+.title {
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 120%;
+  text-transform: uppercase;
+
+  @include onTablet {
+    font-size: 30px;
+  }
+
+  @include onDesktop {
+    font-size: 36px;
+  }
+
+  &--center {
+    text-align: center;
+  }
+}
+
+.button {
+  border: none;
+  background-color: #1D8EFF;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 140%;
+  height: 40px;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  @include onDesktop {
+    font-size: 15px;
+    height: 53px;
+  }
+
+  &--book-now-top {
+    text-decoration: none;
+    grid-column: 3 / 4;
+
+    @include onDesktop {
+      grid-column: 3 / 4;
+    }
+  }
+
+  &--book-now-header {
+    text-decoration: none;
+    height: 50px;
+    width: 100%;
+    box-shadow: 0px 2px 25px 0px #1D8EFFB2;
+
+    @include onDesktop {
+      height: 61px;
+    }
+  }
+
+  &--services-book-now {
+    padding: 0 25px;
+    text-decoration: none;
+
+    @include onTablet {
+      padding: 0 30px;
+    }
+  }
+}
+
+.icon {
+  position: relative;
+  display: block;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  &--phone {
+    background-image: url(../images/icons/phone-icon.svg);
+  }
+
+  &--mail {
+    background-image: url(../images/icons/mail-icon.svg);
+  }
+
+  &--location {
+    background-image: url(../images/icons/location-icon.svg);
+  }
+
+  &--phone,
+  &--mail,
+  &--location {
+    width: 20px;
+    padding-bottom: 20px;
+
+    @include onDesktop {
+      width: 24px;
+      padding-bottom: 24px;
+    }
+  }
+
+  &--burger-menu {
+    background-image: url(../images/icons/icon-burger-menu.png);
+    width: 40px;
+    padding-bottom: 40px;
+    grid-column: 4 / 5;
+    border: none;
+    background-color: transparent;
+
+    @include onTablet {
+      display: none;
+    }
+  }
+
+  &--cross {
+    background-image: url(../images/icons/icon-cross.png);
+    width: 40px;
+    padding-bottom: 40px;
+    grid-column: 4 / 5;
+    border: none;
+    background-color: transparent;
+  }
+
+  &--faq-is-open {
+    background-image: url(../images/icons/icon-is-open-question.svg);
+    width: 24px;
+    padding-bottom: 24px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  &--faq-is-close {
+    background-image: url(../images/icons/icon-is-close-question.svg);
+    width: 24px;
+    padding-bottom: 24px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  &--left-carousel-not-active {
+    background-image: url(../images/icons/carousel-arrow-not-active.svg);
+    width: 22px;
+    padding-bottom: 14px;
+  }
+
+  &--right-carousel-active {
+    background-image: url(../images/icons/carousel-arrow-active.svg);
+    width: 22px;
+    padding-bottom: 14px;
+    cursor: pointer;
+  }
+
+  &--left-carousel-active {
+    background-image: url(../images/icons/carousel-arrow-active.svg);
+    width: 22px;
+    padding-bottom: 14px;
+    transform: rotate(180deg);
+    cursor: pointer;
+  }
+
+  &--right-carousel-not-active {
+    background-image: url(../images/icons/carousel-arrow-not-active.svg);
+    width: 22px;
+    padding-bottom: 14px;
+    transform: rotate(180deg);
+  }
+
+  &--google {
+    background-image: url(../images/icons/google-icon.svg);
+    width: 24px;
+    padding-bottom: 24px;
+  }
+
+  &--user {
+    background-image: url(../images/icons/review-user-icon.svg);
+    width: 24px;
+    padding-bottom: 24px;
+  }
+
+  &--star {
+    background-image: url(../images/icons/review-star-icon.svg);
+    width: 20px;
+    padding-bottom: 20px;
+  }
+
+  &--white-phone {
+    background-image: url(../images/icons/icon-white-phone.svg);
+    width: 30px;
+    padding-bottom: 30px;
+
+    @include onDesktop {
+      width: 40px;
+      padding-bottom: 40px;
+    }
+  }
+
+  &--white-mail {
+    background-image: url(../images/icons/icon-white-mail.svg);
+    width: 30px;
+    padding-bottom: 30px;
+
+    @include onDesktop {
+      width: 40px;
+      padding-bottom: 40px;
+    }
+  }
+
+  &--white-location {
+    background-image: url(../images/icons/icon-white-location.svg);
+
+    width: 30px;
+    padding-bottom: 30px;
+
+    @include onDesktop {
+      width: 40px;
+      padding-bottom: 40px;
+    }
+  }
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr 130px 120px 40px;
+  column-gap: 10px;
+  align-items: center;
+
+  @include onTablet {
+    grid-template-columns: 1fr 130px 120px;
+  }
+
+  @include onDesktop {
+    grid-template-columns: 1fr 165px 156px;
+    column-gap: 24px;
+  }
+
+  &__phone-number-container {
+    grid-column: 2 / 3;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    @include onTablet {
+      grid-column: 2 / 3;
+    }
+  }
+
+  &__number {
+    text-decoration: none;
+    color: #1D8EFF;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 140%;
+    text-transform: uppercase;
+
+    @include onDesktop {
+      font-size: 15px;
+    }
+  }
+}
+
+.navigation {
+  &--top {
+    display: none;
+
+    @include onTablet {
+      display: block;
+    }
+  }
+
+  &--footer {
+    @include onTablet {
+      grid-column: 1 / 3;
+    }
+
+    @include onDesktop {
+      grid-column: 1 / 4;
+    }
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &--top {
+      @include onTablet {
+        display: flex;
+        gap: 14px;
+      }
+
+      @include onDesktop {
+        gap: 32px;
+      }
+    }
+
+    &--burger-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    &--footer {
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #242424;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      @include onTablet {
+        padding: 0;
+        margin: 0;
+        border: none;
+      }
+
+      @include onDesktop {
+        gap: 16px;
+      }
+    }
+  }
+
+  &__link {
+    text-decoration: none;
+    color: #242424;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 140%;
+    text-transform: uppercase;
+
+    @include onDesktop {
+      font-size: 15px;
+    }
+
+    &--burger-menu {
+      font-size: 16px;
+    }
+  }
+}
+
+.image {
+  width: 100%;
+}
+
+.header {
+  background-image: url(../images/header/header-phone.jpg);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding: 12px 0 280px;
+
+  @include onTablet {
+    padding: 12px 0 207px;
+  }
+
+  @include onDesktop {
+    padding: 12px 0 370px;
+  }
+
+  &__top {
+    margin-bottom: 30px;
+
+    @include onTablet {
+      margin-bottom: 38px;
+    }
+
+    @include onDesktop {
+      margin-bottom: 44px;
+    }
+  }
+
+  &__header-main-container {
+    @include onTablet {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      column-gap: 24px;
+    }
+
+    @include onDesktop {
+      grid-template-columns: repeat(12, 1fr);
+    }
+  }
+
+  &__title {
+    text-align: center;
+    position: relative;
+    font-weight: 800;
+    font-size: 60px;
+    line-height: 100%;
+    margin: 0 0 20px;
+    text-transform: uppercase;
+
+    @include onTablet {
+      position: relative;
+      text-align: left;
+      font-size: 90px;
+      margin: 0 0 25px;
+      grid-column: 1 / 8;
+    }
+
+    @include onDesktop {
+      font-size: 140px;
+      margin: 0 0 35px;
+      grid-column: 1 / 13;
+    }
+  }
+
+  &__title-span {
+    display: block;
+
+    @include onTablet {
+      position: absolute;
+      right: 0;
+    }
+  }
+
+  &__info-button-container {
+    @include onTablet {
+      grid-column: 1 / 3;
+    }
+
+    @include onDesktop {
+      grid-column: 1 / 6;
+    }
+  }
+
+  &__button-container {
+    box-sizing: border-box;
+    border: 1px solid #1D8EFF;
+    border-radius: 4px;
+    padding: 3px;
+
+    @include onTablet {
+      width: 50%;
+    }
+  }
+
+  &__info {
+    margin: 0 0 20px;
+    font-weight: 500;
+    font-size: 19px;
+    line-height: 140%;
+
+
+    @include onTablet {
+      margin: 0 0 28px;
+    }
+
+    @include onDesktop {
+      margin: 0 0 32px;
+    }
+  }
+
+  &__relative-image-container {
+    position: relative;
+
+    @include onTablet {
+      grid-column: 1 / 8;
+    }
+
+    @include onDesktop {
+      grid-column: 1 / 13;
+    }
+  }
+
+  &__absolute-image-container {
+    position: absolute;
+    width: 328px;
+    height: 254px;
+    top: 26px;
+    left: 20%;
+
+    @include onTablet {
+      width: 546px;
+      height: 423px;
+      top: -217px;
+      left: 27%;
+    }
+
+    @include onDesktop {
+      width: 819px;
+      height: 635px;
+      left: 26%;
+      top: -265px;
+    }
+  }
+}
+
+.burger-menu {
+  background-color: #EEF2F7;
+  height: 100vh;
+  z-index: 1;
+  padding-top: 12px;
+
+  @include onTablet {
+    display: none;
+  }
+
+  &__top {
+    margin-bottom: 100px;
+  }
+}
+
+.about-us {
+  background-color: #1D8EFF;
+  padding: 20px 0;
+
+  @include onTablet {
+    padding: 35px 0;
+  }
+
+  @include onDesktop {
+    padding: 40px 0;
+  }
+  
+  &__info-blocks-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+
+    @include onTablet {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      justify-items: center;
+      gap: 0;
+    }
+  }
+
+  &__image-info-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 15px;
+
+    @include onTablet {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      row-gap: 0;
+      column-gap: 20px;
+    }
+
+    @include onDesktop {
+      grid-template-columns: 50px 1fr;
+    }
+  }
+
+  &__image-container {
+    width: 35px;
+
+    @include onTablet {
+      width: auto;
+    }
+  }
+
+  &__info {
+    margin: 0;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 140%;
+    text-transform: uppercase;
+  }
+}
+
+.services {
+  background-color: #EEF2F7;
+  padding: 90px 0;
+  
+  @include onTablet {
+    padding: 100px 0;
+  }
+
+  @include onDesktop {
+    padding: 120px 0;
+  }
+
+  &__title {
+    margin: 0 0 80px;
+
+    @include onTablet {
+      margin: 0 0 60px;
+    }
+
+    @include onDesktop {
+      margin: 0 0 56px;
+    }
+  }
+
+  &__services-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+
+
+    @include onTablet {
+      grid-template-columns: repeat(6, 1fr);
+      margin-bottom: 35px;
+    }
+
+    @include onDesktop {
+      grid-template-columns: repeat(12, 1fr);
+      margin-bottom: 40px;
+    }
+  }
+
+  &__service-card {
+    display: block;
+    text-decoration: none;
+    border-radius: 4px;
+    border: 3px solid #fff;
+    padding: 16px 0;
+    background-color: transparent;
+    transition: all 0.5s;
+
+    &:hover {
+      background-color: #fff;
+    }
+
+    &:nth-child(2n + 1) {
+      grid-column: 1 / 2;
+    }
+
+    &:nth-child(2n + 2) {
+      grid-column: 2 / 3;
+    }
+
+    &:nth-child(3n + 1) {
+      @include onTablet {
+        grid-column: 1 / 3;
+      }
+    }
+
+    &:nth-child(3n + 2) {
+      @include onTablet {
+        grid-column: 3 / 5;
+      }
+    }
+
+    &:nth-child(3n + 3) {
+      @include onTablet {
+        grid-column: 5 / 7;
+      }
+    }
+
+    &:nth-child(6n + 1) {
+      @include onDesktop {
+        grid-column: 1 / 3;
+      }
+    }
+
+    &:nth-child(6n + 2) {
+      @include onDesktop {
+        grid-column: 3 / 5;
+      }
+    }
+
+    &:nth-child(6n + 3) {
+      @include onDesktop {
+        grid-column: 5 / 7;
+      }
+    }
+
+    &:nth-child(6n + 4) {
+      @include onDesktop {
+        grid-column: 7 / 9;
+      }
+    }
+
+    &:nth-child(6n + 5) {
+      @include onDesktop {
+        grid-column: 9 / 11;
+      }
+    }
+
+    &:nth-child(6n + 6) {
+      @include onDesktop {
+        grid-column: 11 / 13;
+      }
+    }
+  }
+
+  &__image-container-to-down {
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin-bottom: 24px;
+  }
+
+  &__image-container {
+    display: flex;
+    justify-content: center;
+  }
+
+  &__info {
+    margin: 0;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 140%;
+    text-align: center;
+    text-transform: uppercase;
+    color: #242424;
+
+    &--blue {
+      color: #1D8EFF;
+    }
+  }
+
+  &__button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.brands {
+  &__grid-container {
+    @include onTablet {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      column-gap: 24px;
+    }
+
+    @include onDesktop {
+      grid-template-columns: repeat(12, 1fr);
+    }
+  }
+
+  &__title-info-container {
+    margin-bottom: 60px;
+
+    @include onTablet {
+      margin-bottom: 40px;
+      grid-column: 2 / 6;
+    }
+
+    @include onDesktop {
+      grid-column: 4 / 10;
+    }
+  }
+
+  &__title {
+    margin: 0 0 24px;
+  }
+
+  &__info {
+    margin: 0;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    text-align: center;
+  }
+
+  &__brands-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+
+    @include onTablet {
+      grid-column: 1 / 7;
+
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @include onDesktop {
+      grid-column: 1 / 13;
+    }
+  }
+
+  &__brand-container {
+    background-color: #EEF2F7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+    border-radius: 4px;
+
+    @for $col from 1 through 2 {
+      &:nth-child(4n + #{$col}) {
+        grid-column: #{$col} / #{$col + 1};
+      }
+    }
+
+    @for $col from 1 through 4 {
+      &:nth-child(4n + #{$col}) {
+        @include onTablet {
+          grid-column: #{$col} / #{$col + 1};
+        }
+      }
+    }
+  }
+}
+
+.reviews {
+  &__title-info-carousel-frame-container {
+    @include onTablet {
+      display: grid;
+      grid-template-columns: 1fr 421px;
+      column-gap: 24px;
+    }
+
+    @include onDesktop {
+      grid-template-columns: 1fr 842px;
+    }
+  }
+
+  &__title-info-buttons-container {
+    margin-bottom: 40px;
+
+    @include onTablet {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+  }
+
+  &__title-info-container {
+    margin-bottom: 25px;
+
+    @include onTablet {
+      margin: 0;
+    }
+  }
+
+  &__title {
+    margin: 0 0 24px;
+  }
+
+  &__info {
+    margin: 0;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+  }
+
+  &__carousel-frame {
+    overflow: hidden;
+    margin: 0 auto;
+    width: 421px;
+    touch-action: pan-y;
+
+    @include onTablet {
+      margin: 0;
+      width: auto;
+    }
+  }
+
+  &__carousel-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    align-items: flex-start;
+    transition: transform 0.4s ease;
+  }
+
+  &__review-card {
+    width: 397px;
+    margin: 0 12px;
+    box-sizing: border-box;
+    border: 1px solid #C5C9CE;
+    padding: 24px;
+    border-radius: 4px;
+  }
+
+  &__avatar-name-google-container {
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__avatar-name-container {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    column-gap: 16px;
+  }
+
+  &__avatar-container {
+    background-color: #EEF2F7;
+    border-radius: 68px;
+    padding: 18px;
+  }
+
+  &__name {
+    margin: 0 0 4px;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 140%;
+    text-transform: uppercase;
+  }
+
+  &__stars-container {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  &__review {
+    margin: 0 0 16px;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+
+    &--weeks {
+      margin: 0;
+      color: #C5C9CE;
+    }
+  }
+}
+
+.carousel-buttons {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+
+  &--hide {
+    display: none;
+  }
+
+  &__button {
+    border: none;
+    background-color: transparent;
+  }
+}
+
+.faq {
+  background-image: url(../images/faq/faq-phone.jpg);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding: 95px 0;
+
+  @include onTablet {
+    padding: 60px 0;
+  }
+
+  @include onDesktop {
+    padding: 78px 0;
+  }
+
+  &__content {
+    @include onTablet {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      column-gap: 24px;
+    }
+
+    @include onDesktop {
+      grid-template-columns: repeat(12, 1fr);
+    }
+  }
+
+  &__main-container {
+    background-color: #FFFFFFE5;
+    padding: 20px 20px 0 20px;
+
+    @include onTablet {
+      padding: 35px 35px 3px 35px;
+
+      grid-column: 3 / 8;
+    }
+
+    @include onDesktop {
+      padding: 60px 60px 28px 60px;
+      grid-column: 5 / 13;
+    }
+  }
+
+  &__title {
+    margin: 0 0 30px;
+
+    @include onTablet {
+      margin: 0 0 35px;
+    }
+
+    @include onDesktop {
+      margin: 0 0 40px;
+    }
+  }
+
+  &__question-container {
+    padding: 32px 0;
+    border-bottom: 1px solid #C5C9CE;
+    cursor: pointer;
+
+    &:last-child {
+      border: none;
+    }
+  }
+
+  &__title-question-icon-container {
+    display: grid;
+    grid-template-columns: 1fr 24px;
+    column-gap: 45px;
+    align-items: center;
+  }
+
+  &__question-title {
+    margin: 0;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 140%;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &--is-open {
+      color: #1D8EFF;
+    }
+  }
+
+  &__answer {
+    margin: 0;
+    height: 0;
+    overflow: hidden;
+    padding-top: 0;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    transition: all 0.5s;
+  }
+}
+
+.works {
+  &__title {
+    margin: 0 0 24px;
+  }
+
+  &__info-carousel-buttons-container {
+    margin-bottom: 40px;
+
+    @include onTablet {
+      display: grid;
+      grid-template-columns: 1fr 84px;
+      column-gap: 200px;
+      align-items: center;
+    }
+
+    @include onDesktop {
+      column-gap: 440px;
+    }
+  }
+
+  &__info {
+    margin: 0;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    margin: 0 0 40px;
+
+    @include onTablet {
+      margin: 0;
+    }
+  }
+
+
+  &__carousel-frame {
+    overflow: hidden;
+    margin: 0 auto;
+    width: 316px;
+
+    @include onTablet {
+      width: 632px;
+    }
+
+    @include onDesktop {
+      width: 1264px;
+    }
+  }
+
+  &__carousel-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    display: flex;
+  }
+
+  &__image-card {
+    display: block;
+    text-decoration: none;
+    border-radius: 4px;
+    width: 292px;
+    margin: 0 12px;
+  }
+}
+
+.contacts {
+  &__background-blue {
+    background-color: #1D8EFF;
+    padding: 30px 0;
+
+    @include onTablet {
+      padding: 35px 0;
+    }
+
+    @include onDesktop {
+      padding: 40px 0;
+    }
+  }
+
+  &__contacts-container {
+    width: max-content;
+    margin: 0 auto;
+
+    @include onTablet {
+      width: auto;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 24px;
+      align-items: center;
+    }
+  }
+
+  &__contact-container {
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 16px;
+    align-items: center;
+
+    @include onDesktop {
+      grid-template-columns: 40px 1fr;
+    }
+
+    &:last-child {
+      margin: 0;
+    }
+
+    @include onTablet {
+      margin: 0;
+    }
+  }
+
+  &__contact {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 140%;
+    text-transform: uppercase;
+
+    @include onDesktop {
+      font-size: 14px;
+    }
+  }
+
+  &__form-background {
+    background-image: url(../images/contacts/contacts-background-image.jpg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 70px 0;
+    
+    @include onTablet {
+      padding: 50px 0;
+    }
+
+    @include onDesktop {
+      padding: 64px 0;
+    }
+  }
+
+  &__grid-container {
+    @include onTablet {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      column-gap: 24px;
+    }
+
+    @include onDesktop {
+      grid-template-columns: repeat(12, 1fr);
+    }
+  }
+
+  &__title-form-container {
+    background-color: #FFFFFFE5;
+    padding: 20px;
+
+    @include onTablet {
+      padding: 30px;
+      grid-column: 1 / 5;
+    }
+
+    @include onDesktop {
+      padding: 40px;
+      grid-column: 1 / 7;
+    }
+  }
+
+  &__title {
+    margin: 0 0 35px;
+
+    @include onTablet {
+      margin: 0 0 30px;
+    }
+
+    @include onDesktop {
+      margin: 0 0 40px;
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.form-field {
+  border: 1px solid #C5C9CE;
+  border-radius: 4px;
+  padding: 14px 18px;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 140%;
+
+  @include onTablet {
+    padding: 15px 19px;
+    font-size: 14px;
+  }
+
+  @include onDesktop {
+    font-size: 16px;
+    padding: 16px 20px;
+  }
+
+  &::placeholder {
+    color: #C5C9CE;
+  }
+
+  &:focus {
+    outline: none;
+
+    &::placeholder {
+      background-color: transparent;
+    }
+  }
+
+  &--textarea {
+    font-family: inherit;
+    resize: none;
+  }
+}
+
+.footer {
+  background-color: #EEF2F7;
+  padding: 30px 0 25px;
+
+  @include onTablet {
+    padding: 50px 0 40px;
+  }
+
+  @include onDesktop {
+    padding: 60px 0 40px;
+  }
+
+  &__menu-contacts-map-container {
+    @include onTablet {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      column-gap: 24px;
+    }
+
+    @include onDesktop {
+      grid-template-columns: repeat(12, 1fr);
+    }
+  }
+
+  &__menu-contacts-container {
+    @include onTablet {
+      grid-column: 1 / 4;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      column-gap: 24px;
+      align-items: start;
+    }
+
+    @include onDesktop {
+      grid-column: 1 / 8;
+      grid-template-columns: repeat(8, 1fr);
+    }
+  }
+
+  &__contact-container {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    column-gap: 10px;
+
+    @include onDesktop {
+      grid-template-columns: 24px 1fr;
+      column-gap: 16px;
+    }
+  }
+
+  &__contacts-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #242424;
+    margin-bottom: 20px;
+
+    @include onTablet {
+      padding-bottom: 0;
+      border: none;
+      margin-bottom: 0;
+      grid-column: 3 / 6;
+    }
+
+    @include onDesktop {
+      gap: 18px;
+      grid-column: 4 / 9;
+    }
+  }
+
+  &__contact {
+    text-decoration: none;
+    color: #242424;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 140%;
+    text-transform: uppercase;
+
+    @include onDesktop {
+      font-size: 14px;
+    }
+  }
+
+  &__image-container {
+    @include onTablet {
+      padding-left: 20px;
+      grid-column: 4 / 7;
+    }
+
+    @include onDesktop {
+      padding: 0;
+      grid-column: 9 / 13;
+    }
+  }
+}
